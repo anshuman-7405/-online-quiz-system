@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Online Quiz System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Online Quiz System</h1>
+
+    <div id="userInfo"></div>
+
+    <button
+        id="logoutBtn"
+        class="hidden"
+        onclick="logout()"
+    >
+        Logout
+    </button>
+</header>
+
+<main>
+
+    <!-- LOGIN -->
+
+    <section id="loginSection" class="card">
+
+        <h2>Login</h2>
+
+        <form id="loginForm">
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Email"
+                required
+            >
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Password"
+                required
+            >
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <p id="loginMessage"></p>
+
+        <p>
+            Don't have an account?
+            <button
+                class="linkButton"
+                onclick="showRegister()"
+            >
+                Register
+            </button>
+        </p>
+
+    </section>
+
+
+    <!-- REGISTER -->
+
+    <section
+        id="registerSection"
+        class="card hidden"
+    >
+
+        <h2>Create Account</h2>
+
+        <form id="registerForm">
+
+            <input
+                type="text"
+                id="registerName"
+                placeholder="Full Name"
+                required
+            >
+
+            <input
+                type="email"
+                id="registerEmail"
+                placeholder="Email"
+                required
+            >
+
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="Password"
+                minlength="6"
+                required
+            >
+
+            <button type="submit">
+                Register
+            </button>
+
+        </form>
+
+        <p id="registerMessage"></p>
+
+        <p>
+            Already registered?
+            <button
+                class="linkButton"
+                onclick="showLogin()"
+            >
+                Login
+            </button>
+        </p>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+
+    <section
+        id="dashboardSection"
+        class="hidden"
+    >
+
+        <div class="card">
+
+            <h2>Available Quizzes</h2>
+
+            <div id="quizList"></div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>My Results</h2>
+
+            <div id="resultList"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUIZ -->
+
+    <section
+        id="quizSection"
+        class="card hidden"
+    >
+
+        <div class="quizHeader">
+
+            <h2 id="quizTitle"></h2>
+
+            <div id="timer">
+                Time: 00:00
+            </div>
+
+        </div>
+
+        <form id="quizForm">
+
+            <div id="questionsContainer"></div>
+
+            <button type="submit">
+                Submit Quiz
+            </button>
+
+        </form>
+
+        <p id="quizMessage"></p>
+
+    </section>
+
+
+    <!-- RESULT -->
+
+    <section
+        id="resultSection"
+        class="card hidden"
+    >
+
+        <h2>Quiz Result</h2>
+
+        <div id="resultContent"></div>
+
+        <button onclick="showDashboard()">
+            Back to Dashboard
+        </button>
+
+    </section>
+
+
+    <!-- ADMIN -->
+
+    <section
+        id="adminSection"
+        class="hidden"
+    >
+
+        <div class="card">
+
+            <h2>Admin Panel</h2>
+
+            <h3>Create Quiz</h3>
+
+            <form id="createQuizForm">
+
+                <input
+                    type="text"
+                    id="quizTitleInput"
+                    placeholder="Quiz Title"
+                    required
+                >
+
+                <textarea
+                    id="quizDescriptionInput"
+                    placeholder="Quiz Description"
+                ></textarea>
+
+                <input
+                    type="number"
+                    id="quizDurationInput"
+                    placeholder="Duration in minutes"
+                    min="1"
+                    required
+                >
+
+                <button type="submit">
+                    Create Quiz
+                </button>
+
+            </form>
+
+            <p id="adminQuizMessage"></p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Add Question</h3>
+
+            <form id="addQuestionForm">
+
+                <input
+                    type="number"
+                    id="questionQuizId"
+                    placeholder="Quiz ID"
+                    required
+                >
+
+                <textarea
+                    id="questionText"
+                    placeholder="Question"
+                    required
+                ></textarea>
+
+                <input
+                    type="text"
+                    id="optionA"
+                    placeholder="Option A"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="optionB"
+                    placeholder="Option B"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="optionC"
+                    placeholder="Option C"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="optionD"
+                    placeholder="Option D"
+                    required
+                >
+
+                <select
+                    id="correctOption"
+                    required
+                >
+                    <option value="">
+                        Select Correct Option
+                    </option>
+
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                </select>
+
+                <button type="submit">
+                    Add Question
+                </button>
+
+            </form>
+
+            <p id="adminQuestionMessage"></p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>All Student Results</h3>
+
+            <div id="adminResults"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
